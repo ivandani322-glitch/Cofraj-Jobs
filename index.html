@@ -1,0 +1,25 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cofraj Jobs</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0ee,#171b1c);--card:light-dark(#fff,#222829);--ink:light-dark(#182224,#e8eceb);--ply:#f2b705;--line:light-dark(#c5ccca,#3b4546)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--ply);color:#182224;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:900px;margin:auto;padding:16px}h1{font-size:1.3rem;margin:0}h2{font-size:1.1rem}
+input,textarea,button{font:inherit;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:100%}
+button,input[type=checkbox]{width:auto;cursor:pointer}.primary{background:var(--ply);color:#182224;font-weight:600}
+form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}fieldset{grid-column:1/-1}fieldset label{display:inline-block;margin-right:12px}
+article{background:var(--card);padding:12px;margin:8px 0;border-left:6px solid var(--ply);overflow-wrap:anywhere}
+#msg{font-weight:600;position:sticky;top:0;background:var(--bg)}[hidden]{display:none!important}
+</style>
+<header><h1>Cofraj Jobs</h1><button id="out" hidden>Ieșire</button></header>
+<main><p id="msg" role="status"></p>
+<form id="in" hidden><input name="email" type="email" placeholder="E-mail" autocomplete="username" required><input name="password" type="password" placeholder="Parolă" autocomplete="current-password" required><button class="primary">Intră în cont</button></form>
+<div id="app" hidden>
+<p id="stats"></p>
+<details open><summary><h2 style="display:inline">Profilul meu</h2></summary><form id="profile"></form></details>
+<h2>CV (un singur PDF, maximum 5 MB)</h2><p id="cvinfo"></p><input id="cvfile" type="file" accept="application/pdf"><button id="cvget">Descarcă CV-ul</button> <button id="cvdel">Șterge CV-ul</button>
+<h2 id="ft">Adaugă o firmă</h2><form id="add"></form>
+<h2>Firmele tale</h2><input id="q" type="search" placeholder="Caută după nume, țară sau oraș"><div id="list"></div>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script></html>
